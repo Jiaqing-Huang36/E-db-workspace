@@ -1,0 +1,14 @@
+%% 图 11-1 账号与数据模块实体联系图（概念模型 · Chen 记法）
+%% 矩形 = 实体；菱形 = 联系；标注 1 / N 基数。
+%% 外键由联系隐含，图中不画物理外键箭头（物理表在“多”端保留 user_id / history_id）。
+flowchart TD
+    USERS["users<br/>id(PK) · username · username_key · password_hash<br/>role · token_version · created_at"]
+    HISTORY["history<br/>id(PK) · user_id · source_text · gloss_seq · sigml<br/>avatar · direction · status · error_code · created_at"]
+    FAVORITES["favorites<br/>id(PK) · user_id · history_id · created_at<br/>UNIQUE(user_id, history_id)"]
+
+    USERS ---|1| R1{"拥有"}
+    R1 ---|N| HISTORY
+    USERS ---|1| R2{"收藏"}
+    R2 ---|N| FAVORITES
+    HISTORY ---|1| R3{"被收藏"}
+    R3 ---|N| FAVORITES
